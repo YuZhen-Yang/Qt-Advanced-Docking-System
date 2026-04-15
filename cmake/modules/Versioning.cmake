@@ -28,6 +28,15 @@ set(PROJECT_VERSION_MAJOR "${CMAKE_MATCH_1}")
 set(PROJECT_VERSION_MINOR "${CMAKE_MATCH_2}")
 set(PROJECT_VERSION_PATCH "${CMAKE_MATCH_3}")
 
+# Fallback: if git describe failed (e.g. in a Conan/CI environment without git history),
+# use the version already set by project() via ADS_VERSION / VERSION_SHORT.
+if(NOT PROJECT_VERSION_MAJOR)
+    string(REGEX MATCH "^([0-9]+)\\.([0-9]+)\\.([0-9]+)" _ "${PROJECT_VERSION}")
+    set(PROJECT_VERSION_MAJOR "${CMAKE_MATCH_1}")
+    set(PROJECT_VERSION_MINOR "${CMAKE_MATCH_2}")
+    set(PROJECT_VERSION_PATCH "${CMAKE_MATCH_3}")
+endif()
+
 set(PROJECT_VERSION_STRING
     "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}"
 )
